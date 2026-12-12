@@ -1,0 +1,2 @@
+term_localName,label,type,sameAs,argumentValue,hasParameter,test
+8c52d108-f9fe-4835-9939-6acc4430c9ee,"Default value for bdqval:annotationSystem:""AnnoSys""",bdqffdq:Argument,urn:uuid:8c52d108-f9fe-4835-9939-6acc4430c9ee,AnnoSys,https://rs.tdwg.org/bdqval/terms/annotationSystem,fecaa8a3-bbd8-4c5a-a424-13c37c4bb7b1
