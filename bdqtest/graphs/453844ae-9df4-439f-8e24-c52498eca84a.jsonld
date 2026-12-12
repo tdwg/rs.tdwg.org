@@ -65,13 +65,13 @@
     ],
     "http://purl.org/dc/terms/hasVersion": [
       {
-        "@id": "https://rs.tdwg.org/bdqtest/method/version/104854fb-68a4-41cc-8fa5-1ab76fbaa93b-2026-11-17"
+        "@id": "https://rs.tdwg.org/bdqtest/method/version/104854fb-68a4-41cc-8fa5-1ab76fbaa93b-2026-12-13"
       }
     ],
     "http://purl.org/dc/terms/modified": [
       {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
-        "@value": "2026-11-17"
+        "@value": "2026-12-13"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -90,6 +90,12 @@
       }
     ],
     "http://www.w3.org/2004/02/skos/core#note": [
+      {
+        "@value": "Example Implementations Source Code: https://github.com/FilteredPush/rec_occur_qc/blob/v1.2.0/src/main/java/org/filteredpush/qc/metadata/DwCMetadataDQ.java#L3105"
+      },
+      {
+        "@value": "Example Implementations: Kurator/FilteredPush rec_occur_qc Library (Morris 2026d)"
+      },
       {
         "@value": "TG2 Measure NAME SPACE TIME OTHER Test CORE"
       }
@@ -117,13 +123,13 @@
     ],
     "http://purl.org/dc/terms/hasVersion": [
       {
-        "@id": "https://rs.tdwg.org/bdqtest/policy/version/962109a0-205f-4ea9-b7df-39ad3a5fc503-2026-11-24"
+        "@id": "https://rs.tdwg.org/bdqtest/policy/version/962109a0-205f-4ea9-b7df-39ad3a5fc503-2026-12-13"
       }
     ],
     "http://purl.org/dc/terms/modified": [
       {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
-        "@value": "2026-11-24"
+        "@value": "2026-12-13"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -154,13 +160,13 @@
     ],
     "http://purl.org/dc/terms/hasVersion": [
       {
-        "@id": "https://rs.tdwg.org/bdqtest/policy/version/fb38e63c-daaa-45da-abc3-7fe967dc4092-2026-11-17"
+        "@id": "https://rs.tdwg.org/bdqtest/policy/version/fb38e63c-daaa-45da-abc3-7fe967dc4092-2026-12-13"
       }
     ],
     "http://purl.org/dc/terms/modified": [
       {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
-        "@value": "2026-11-17"
+        "@value": "2026-12-13"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -243,13 +249,13 @@
     ],
     "http://purl.org/dc/terms/hasVersion": [
       {
-        "@id": "https://rs.tdwg.org/bdqtest/terms/version/453844ae-9df4-439f-8e24-c52498eca84a-2026-11-17"
+        "@id": "https://rs.tdwg.org/bdqtest/terms/version/453844ae-9df4-439f-8e24-c52498eca84a-2026-12-13"
       }
     ],
     "http://purl.org/dc/terms/modified": [
       {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
-        "@value": "2026-11-17"
+        "@value": "2026-12-13"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [

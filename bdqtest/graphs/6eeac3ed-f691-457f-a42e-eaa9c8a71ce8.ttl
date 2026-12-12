@@ -12,8 +12,8 @@
 
 <https://rs.tdwg.org/bdqtest/method/f2f40350-4081-4402-8b2b-95f9ad8893a7> a bdqffdq:ValidationMethod ;
     rdfs:label "ValidationMethod: VALIDATION_SCIENTIFICNAMEID_COMPLETE with Specification: Specification for: VALIDATION_SCIENTIFICNAMEID_COMPLETE" ;
-    dcterms:hasVersion <https://rs.tdwg.org/bdqtest/method/version/f2f40350-4081-4402-8b2b-95f9ad8893a7-2026-11-20> ;
-    dcterms:modified "2026-11-20"^^xsd:date ;
+    dcterms:hasVersion <https://rs.tdwg.org/bdqtest/method/version/f2f40350-4081-4402-8b2b-95f9ad8893a7-2026-12-13> ;
+    dcterms:modified "2026-12-13"^^xsd:date ;
     owl:sameAs <urn:uuid:f2f40350-4081-4402-8b2b-95f9ad8893a7> ;
     skos:historyNote "Source: TG2 December 2023" ;
     skos:note "Example Implementations Source Code: https://github.com/FilteredPush/sci_name_qc/blob/v1.1.2/src/main/java/org/filteredpush/qc/sciname/DwCSciNameDQ.java#L2903",
@@ -25,8 +25,8 @@
 
 <https://rs.tdwg.org/bdqtest/policy/3a640869-d2ea-4447-8e42-06ddb217066c> a bdqffdq:ValidationPolicy ;
     rdfs:label "ValidationPolicy: (32) validations  in UseCase bdquc:Alien-Species" ;
-    dcterms:hasVersion <https://rs.tdwg.org/bdqtest/policy/version/3a640869-d2ea-4447-8e42-06ddb217066c-2026-11-21> ;
-    dcterms:modified "2026-11-21"^^xsd:date ;
+    dcterms:hasVersion <https://rs.tdwg.org/bdqtest/policy/version/3a640869-d2ea-4447-8e42-06ddb217066c-2026-12-13> ;
+    dcterms:modified "2026-12-13"^^xsd:date ;
     owl:sameAs <urn:uuid:3a640869-d2ea-4447-8e42-06ddb217066c> ;
     skos:prefLabel "ValidationPolicy: (32) validations  in UseCase bdquc:Alien-Species" ;
     bdqffdq:hasUseCase bdquc:Alien-Species ;
@@ -34,8 +34,8 @@
 
 <https://rs.tdwg.org/bdqtest/policy/9c87ce41-04a3-45e6-83d3-95ec70ae553f> a bdqffdq:ValidationPolicy ;
     rdfs:label "ValidationPolicy: (19) validations  in UseCase bdquc:Taxon-Management" ;
-    dcterms:hasVersion <https://rs.tdwg.org/bdqtest/policy/version/9c87ce41-04a3-45e6-83d3-95ec70ae553f-2026-11-23> ;
-    dcterms:modified "2026-11-23"^^xsd:date ;
+    dcterms:hasVersion <https://rs.tdwg.org/bdqtest/policy/version/9c87ce41-04a3-45e6-83d3-95ec70ae553f-2026-12-13> ;
+    dcterms:modified "2026-12-13"^^xsd:date ;
     owl:sameAs <urn:uuid:9c87ce41-04a3-45e6-83d3-95ec70ae553f> ;
     skos:prefLabel "ValidationPolicy: (19) validations  in UseCase bdquc:Taxon-Management" ;
     bdqffdq:hasUseCase bdquc:Taxon-Management ;
@@ -43,6 +43,9 @@
 
 <https://doi.org/10.15468/39omei> a dcterms:BibliographicResource ;
     dcterms:bibliographicCitation "GBIF Secretariat (2023) GBIF Backbone Taxonomy. Checklist dataset. https://doi.org/10.15468/39omei" .
+
+<https://doi.org/10.48580/dgzzv> a dcterms:BibliographicResource ;
+    dcterms:bibliographicCitation "Bánki O, Roskov Y, Hernández Robles DR, et al. (2026) Catalogue of Life (2026 Base). Catalogue of Life Foundation, Amsterdam, Netherlands. https://doi.org/10.48580/dgzzv" .
 
 <https://en.wikipedia.org/wiki/LSID> a dcterms:BibliographicResource ;
     dcterms:bibliographicCitation "Wikipedia (2024) LSID (Life Science Identifier). https://en.wikipedia.org/wiki/LSID" .
@@ -84,13 +87,14 @@ bdquc:Taxon-Management a bdqffdq:UseCase ;
 bdqtest:6eeac3ed-f691-457f-a42e-eaa9c8a71ce8 a bdqffdq:Validation ;
     rdfs:label "VALIDATION_SCIENTIFICNAMEID_COMPLETE" ;
     dcterms:description "Does the value of dwc:scientificNameID contain a complete identifier?" ;
-    dcterms:hasVersion <https://rs.tdwg.org/bdqtest/terms/version/6eeac3ed-f691-457f-a42e-eaa9c8a71ce8-2026-11-20> ;
-    dcterms:modified "2026-11-20"^^xsd:date ;
+    dcterms:hasVersion <https://rs.tdwg.org/bdqtest/terms/version/6eeac3ed-f691-457f-a42e-eaa9c8a71ce8-2026-12-13> ;
+    dcterms:modified "2026-12-13"^^xsd:date ;
     dcterms:references <https://doi.org/10.15468/39omei>,
+        <https://doi.org/10.48580/dgzzv>,
         <https://en.wikipedia.org/wiki/LSID> ;
     owl:sameAs <urn:uuid:6eeac3ed-f691-457f-a42e-eaa9c8a71ce8> ;
     skos:historyNote "https://github.com/tdwg/bdq/issues/212" ;
-    skos:note "If any single bdqval:sourceAuthority such as GBIF is used, a valid and complete dwc:scientificNameID based on an alternative source authority is unlikely to provide a valid match. A text or number string as a namespace indicator without a URI will be ambiguous. As an example, GBIF's backbone taxonomy dataset can be found at https://doi.org/10.15468/39omei. When referencing a GBIF taxon by GBIF's identifier for that taxon, use the the pseudo-namespace \"gbif:\" and the form \"gbif:{integer}\" as the value for dwc:scientificNameID. Note that GBIF currently uses \"TaxonID\" for this entity. The terms NID, NSS, and URN are all Uniform Resource Identifiers - see the Wikipedia (2024) reference.  **Review Note: GBIF has indicated that we should switch to the Catalog of Life for the default source authority for this test. That change is planned prior to ratification.**" ;
+    skos:note "If any single bdqval:sourceAuthority such as the Catalogue of Life is used, a valid and complete dwc:scientificNameID based on an alternative source authority is unlikely to provide a valid match. A text or number string as a namespace indicator without a URI will be ambiguous. When referencing a Catalogue of Life taxon by its COL identifier, use the prefix \"col:\" and the form \"col:{id}\" (e.g. \"col:4QHKG\") as the value for dwc:scientificNameID; the prefix col is registered at identifiers.org and Bioregistry. When referencing a GBIF Backbone Taxonomy taxon (https://doi.org/10.15468/39omei) by GBIF's identifier for that taxon, use the pseudo-namespace \"gbif:\" and the form \"gbif:{integer}\"; GBIF currently uses \"TaxonID\" for this entity. The terms NID, NSS, and URN are all Uniform Resource Identifiers - see the Wikipedia (2024) reference." ;
     skos:prefLabel "Validation dwc:scientificNameID Complete for SingleRecord" ;
     bdqffdq:hasActedUponInformationElement <https://rs.tdwg.org/bdqtest/informationelement/92a6c199-f1d7-493e-b643-57d09c5131dd> ;
     bdqffdq:hasCriterion bdqcrit:Complete ;

@@ -13,27 +13,29 @@
 
 <https://rs.tdwg.org/bdqtest/method/0dacd2f5-591c-47c1-9d05-2de81675b6cc> a bdqffdq:IssueMethod ;
     rdfs:label "IssueMethod: ISSUE_ANNOTATION_NOTEMPTY with Specification: Specification for: ISSUE_ANNOTATION_NOTEMPTY" ;
-    dcterms:hasVersion <https://rs.tdwg.org/bdqtest/method/version/0dacd2f5-591c-47c1-9d05-2de81675b6cc-2026-12-12> ;
-    dcterms:modified "2026-12-12"^^xsd:date ;
+    dcterms:hasVersion <https://rs.tdwg.org/bdqtest/method/version/0dacd2f5-591c-47c1-9d05-2de81675b6cc-2026-12-13> ;
+    dcterms:modified "2026-12-13"^^xsd:date ;
     owl:sameAs <urn:uuid:0dacd2f5-591c-47c1-9d05-2de81675b6cc> ;
     skos:historyNote "Source: ALA, Lee Belbin" ;
-    skos:note "TG2 Issue OTHER Test CORE" ;
+    skos:note "Example Implementations Source Code: https://github.com/FilteredPush/rec_occur_qc/blob/90f1712668df9ce8bc8faeaac5a70089b79353b8/src/main/java/org/filteredpush/qc/metadata/DwCMetadataDQ.java#L3184",
+        "Example Implementations: Kurator/FilteredPush rec_occur_qc Library (Morris 2026d)",
+        "TG2 Issue OTHER Test CORE" ;
     skos:prefLabel "IssueMethod: ISSUE_ANNOTATION_NOTEMPTY with Specification: Specification for: ISSUE_ANNOTATION_NOTEMPTY" ;
     bdqffdq:forIssue bdqtest:fecaa8a3-bbd8-4c5a-a424-13c37c4bb7b1 ;
     bdqffdq:hasSpecification <https://rs.tdwg.org/bdqtest/specification/1999e4e0-ce3a-46e3-b131-24412bd94bd1> .
 
 <https://rs.tdwg.org/bdqtest/policy/966d36a1-f90b-4c0b-a7f7-ff3e8b547b7b> a bdqffdq:IssuePolicy ;
     rdfs:label "IssuePolicy: (1) issues  in UseCase bdquc:Taxon-Management" ;
-    dcterms:hasVersion <https://rs.tdwg.org/bdqtest/policy/version/966d36a1-f90b-4c0b-a7f7-ff3e8b547b7b-2026-12-12> ;
-    dcterms:modified "2026-12-12"^^xsd:date ;
+    dcterms:hasVersion <https://rs.tdwg.org/bdqtest/policy/version/966d36a1-f90b-4c0b-a7f7-ff3e8b547b7b-2026-12-13> ;
+    dcterms:modified "2026-12-13"^^xsd:date ;
     owl:sameAs <urn:uuid:966d36a1-f90b-4c0b-a7f7-ff3e8b547b7b> ;
     bdqffdq:hasUseCase bdquc:Taxon-Management ;
     bdqffdq:includedInPolicy bdqtest:fecaa8a3-bbd8-4c5a-a424-13c37c4bb7b1 .
 
 <https://rs.tdwg.org/bdqtest/policy/c06368d9-fff3-4b51-8283-e0e4803d1cf3> a bdqffdq:IssuePolicy ;
     rdfs:label "IssuePolicy: (2) issues  in UseCase bdquc:Alien-Species" ;
-    dcterms:hasVersion <https://rs.tdwg.org/bdqtest/policy/version/c06368d9-fff3-4b51-8283-e0e4803d1cf3-2026-12-12> ;
-    dcterms:modified "2026-12-12"^^xsd:date ;
+    dcterms:hasVersion <https://rs.tdwg.org/bdqtest/policy/version/c06368d9-fff3-4b51-8283-e0e4803d1cf3-2026-12-13> ;
+    dcterms:modified "2026-12-13"^^xsd:date ;
     owl:sameAs <urn:uuid:c06368d9-fff3-4b51-8283-e0e4803d1cf3> ;
     bdqffdq:hasUseCase bdquc:Alien-Species ;
     bdqffdq:includedInPolicy bdqtest:fecaa8a3-bbd8-4c5a-a424-13c37c4bb7b1 .
@@ -106,14 +108,14 @@ bdqval:annotationSystem a bdqffdq:Parameter .
 bdqtest:fecaa8a3-bbd8-4c5a-a424-13c37c4bb7b1 a bdqffdq:Issue ;
     rdfs:label "ISSUE_ANNOTATION_NOTEMPTY" ;
     dcterms:description "Are there any annotations associated with the record?" ;
-    dcterms:hasVersion <https://rs.tdwg.org/bdqtest/terms/version/fecaa8a3-bbd8-4c5a-a424-13c37c4bb7b1-2026-12-12> ;
-    dcterms:modified "2026-12-12"^^xsd:date ;
+    dcterms:hasVersion <https://rs.tdwg.org/bdqtest/terms/version/fecaa8a3-bbd8-4c5a-a424-13c37c4bb7b1-2026-12-13> ;
+    dcterms:modified "2026-12-13"^^xsd:date ;
     dcterms:references <urn:uuid:3c0146df-5ce2-4f35-a066-5cf14de8c79a>,
         <urn:uuid:71c9c3d1-fb9d-4774-8f31-63bc7a4ef49b>,
         <urn:uuid:e9d0f3c8-848c-409e-9af3-70425650a575> ;
     owl:sameAs <urn:uuid:fecaa8a3-bbd8-4c5a-a424-13c37c4bb7b1> ;
     skos:historyNote "https://github.com/tdwg/bdq/issues/29" ;
-    skos:note "While there is a W3C standard on 'web annotation', there is no TDWG recommendation on how this standard could be applied to annotating Darwin Core records. While implementation of this Test is currently problematic, TG2 considers annotations attached to any aspect of a Darwin Core record justifies this Test as a placeholder in the hope of future developments. The execution framework supplies oa:hasTarget, an IRI identifying the bdqffdq:SingleRecord under evaluation (for example dwc:occurrenceID when it is an IRI, or the record's GBIF occurrence IRI), that is, the IRI that annotations on the record would have as their oa:hasTarget. AnnoSys identifies records by their Darwin Core triplet (dwc:institutionCode, dwc:collectionCode, dwc:catalogNumber); an implementation obtains the triplet for oa:hasTarget from GBIF (the occurrences with that dwc:occurrenceID, or the GBIF occurrence itself), and asks AnnoSys whether it holds annotations of a record with that triplet. If no triplet is found, no annotation in AnnoSys references the record." ;
+    skos:note "While there is a W3C standard on 'web annotation', there is no TDWG recommendation on how this standard could be applied to annotating Darwin Core records, and annotations of Darwin Core records are held in several systems without a common query interface. TG2 considers annotations attached to any aspect of a Darwin Core record significant enough to justify this Test. It can be implemented against AnnoSys, the default bdqval:annotationSystem; other annotation systems can be named in bdqval:annotationSystem. The execution framework supplies oa:hasTarget, an IRI identifying the bdqffdq:SingleRecord under evaluation (for example dwc:occurrenceID when it is an IRI, or the record's GBIF occurrence IRI), that is, the IRI that annotations on the record would have as their oa:hasTarget. AnnoSys identifies records by their Darwin Core triplet (dwc:institutionCode, dwc:collectionCode, dwc:catalogNumber); an implementation obtains the triplet for oa:hasTarget from GBIF (the occurrences with that dwc:occurrenceID, or the GBIF occurrence itself), and asks AnnoSys whether it holds annotations of a record with that triplet. If no triplet is found, no annotation in AnnoSys references the record." ;
     skos:prefLabel "Issue Annotation Not Empty for SingleRecord" ;
     bdqffdq:hasConsultedInformationElement <https://rs.tdwg.org/bdqtest/informationelement/b7a02234-c4d0-40fd-a437-af8330cc700f> ;
     bdqffdq:hasCriterion bdqcrit:NotEmpty ;
