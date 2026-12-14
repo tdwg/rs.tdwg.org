@@ -26,8 +26,8 @@
 
 <https://rs.tdwg.org/bdqtest/policy/506a7fe1-a97e-4ab4-b477-06419ed9b5a3> a bdqffdq:IssuePolicy ;
     rdfs:label "IssuePolicy: (3) issues  in UseCase bdquc:Spatial-Temporal_Patterns" ;
-    dcterms:hasVersion <https://rs.tdwg.org/bdqtest/policy/version/506a7fe1-a97e-4ab4-b477-06419ed9b5a3-2026-11-20> ;
-    dcterms:modified "2026-11-20"^^xsd:date ;
+    dcterms:hasVersion <https://rs.tdwg.org/bdqtest/policy/version/506a7fe1-a97e-4ab4-b477-06419ed9b5a3-2026-12-16> ;
+    dcterms:modified "2026-12-16"^^xsd:date ;
     owl:sameAs <urn:uuid:506a7fe1-a97e-4ab4-b477-06419ed9b5a3> ;
     bdqffdq:hasUseCase bdquc:Spatial-Temporal_Patterns ;
     bdqffdq:includedInPolicy bdqtest:256e51b3-1e08-4349-bb7e-5186631c3f8e .

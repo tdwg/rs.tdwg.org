@@ -1,0 +1,117 @@
+@prefix bdqdim: <https://rs.tdwg.org/bdqdim/terms/> .
+@prefix bdqenh: <https://rs.tdwg.org/bdqenh/terms/> .
+@prefix bdqffdq: <https://rs.tdwg.org/bdqffdq/terms/> .
+@prefix bdqtest: <https://rs.tdwg.org/bdqtest/terms/> .
+@prefix bdquc: <https://rs.tdwg.org/bdquc/terms/> .
+@prefix bdqval: <https://rs.tdwg.org/bdqval/terms/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dwc: <http://rs.tdwg.org/dwc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://rs.tdwg.org/bdqtest/method/version/5a6eaed2-00bd-41ce-9531-ebeb986a3517-2026-12-16> a bdqffdq:AmendmentMethod ;
+    rdfs:label "AmendmentMethod: AMENDMENT_SCIENTIFICNAME_FROM_SCIENTIFICNAMEID with Specification: Specification for: AMENDMENT_SCIENTIFICNAME_FROM_SCIENTIFICNAMEID" ;
+    dcterms:isVersionOf <https://rs.tdwg.org/bdqtest/method/5a6eaed2-00bd-41ce-9531-ebeb986a3517> ;
+    skos:historyNote "Source: iDigBio" ;
+    skos:note "Example Implementations Source Code: https://github.com/FilteredPush/sci_name_qc/blob/v1.3.1/src/main/java/org/filteredpush/qc/sciname/DwCSciNameDQ.java#L1170",
+        "Example Implementations: Kurator/FilteredPush sci_name_qc Library (Morris & Dou 2026)",
+        "TG2 Amendment NAME CODED Test VOCABULARY Completeness Parameterized CORE" ;
+    skos:prefLabel "AmendmentMethod: AMENDMENT_SCIENTIFICNAME_FROM_SCIENTIFICNAMEID with Specification: Specification for: AMENDMENT_SCIENTIFICNAME_FROM_SCIENTIFICNAMEID" ;
+    bdqffdq:forAmendment <https://rs.tdwg.org/bdqtest/terms/version/f01fb3f9-2f7e-418b-9f51-adf50f202aea-2026-12-16> ;
+    bdqffdq:hasSpecification <https://rs.tdwg.org/bdqtest/specification/version/8e8355a6-e5d0-4ad7-9f2c-8a4148bfda57-2026-12-13> .
+
+<https://rs.tdwg.org/bdqtest/policy/version/60c7e911-e72e-421f-be9b-4fb81eef1a54-2026-12-16> a bdqffdq:AmendmentPolicy ;
+    rdfs:label "AmendmentPolicy: (5) amendments  in UseCase bdquc:Species-Distribution-Modeling-Trees" ;
+    dcterms:isVersionOf <https://rs.tdwg.org/bdqtest/policy/60c7e911-e72e-421f-be9b-4fb81eef1a54> ;
+    bdqffdq:hasUseCase bdquc:Species-Distribution-Modeling-Trees ;
+    bdqffdq:includedInPolicy <https://rs.tdwg.org/bdqtest/terms/version/f01fb3f9-2f7e-418b-9f51-adf50f202aea-2026-12-16> .
+
+<https://rs.tdwg.org/bdqtest/policy/version/bf24b955-7497-4d9e-b42e-2706e5bf0d48-2026-12-16> a bdqffdq:AmendmentPolicy ;
+    rdfs:label "AmendmentPolicy: (10) amendments  in UseCase bdquc:Alien-Species" ;
+    dcterms:isVersionOf <https://rs.tdwg.org/bdqtest/policy/bf24b955-7497-4d9e-b42e-2706e5bf0d48> ;
+    bdqffdq:hasUseCase bdquc:Alien-Species ;
+    bdqffdq:includedInPolicy <https://rs.tdwg.org/bdqtest/terms/version/f01fb3f9-2f7e-418b-9f51-adf50f202aea-2026-12-16> .
+
+<https://rs.tdwg.org/bdqtest/policy/version/f03dcc89-5e2b-41bc-b1d8-5a319fb18d22-2026-12-16> a bdqffdq:AmendmentPolicy ;
+    rdfs:label "AmendmentPolicy: (22) amendments  in UseCase bdquc:Spatial-Temporal_Patterns" ;
+    dcterms:isVersionOf <https://rs.tdwg.org/bdqtest/policy/f03dcc89-5e2b-41bc-b1d8-5a319fb18d22> ;
+    bdqffdq:hasUseCase bdquc:Spatial-Temporal_Patterns ;
+    bdqffdq:includedInPolicy <https://rs.tdwg.org/bdqtest/terms/version/f01fb3f9-2f7e-418b-9f51-adf50f202aea-2026-12-16> .
+
+<https://rs.tdwg.org/bdqtest/policy/version/f44333a6-6c09-42f7-bb14-82540abcbff5-2026-12-16> a bdqffdq:AmendmentPolicy ;
+    rdfs:label "AmendmentPolicy: (3) amendments  in UseCase bdquc:Taxon-Management" ;
+    dcterms:isVersionOf <https://rs.tdwg.org/bdqtest/policy/f44333a6-6c09-42f7-bb14-82540abcbff5> ;
+    bdqffdq:hasUseCase bdquc:Taxon-Management ;
+    bdqffdq:includedInPolicy <https://rs.tdwg.org/bdqtest/terms/version/f01fb3f9-2f7e-418b-9f51-adf50f202aea-2026-12-16> .
+
+<https://doi.org/10.48580/dgzzv> a dcterms:BibliographicResource ;
+    dcterms:bibliographicCitation "Bánki O, Roskov Y, Hernández Robles DR, et al. (2026) Catalogue of Life (2026 Base). Catalogue of Life Foundation, Amsterdam, Netherlands. https://doi.org/10.48580/dgzzv" .
+
+bdqdim:Completeness a bdqffdq:DataQualityDimension ;
+    rdfs:label "Completeness" .
+
+bdqenh:FilledInFrom a bdqffdq:Enhancement ;
+    rdfs:label "FilledInFrom" .
+
+bdqffdq:SingleRecord a bdqffdq:ResourceType ;
+    rdfs:label "SingleRecord" .
+
+<https://rs.tdwg.org/bdqtest/argument/version/0127389b-a68d-4393-a84c-aa9c690bd0e7-2026-12-13> a bdqffdq:Argument ;
+    rdfs:label "Default value for bdqval:sourceAuthority:\"CatalogOfLife:Latest\"" ;
+    dcterms:isVersionOf <https://rs.tdwg.org/bdqtest/argument/0127389b-a68d-4393-a84c-aa9c690bd0e7> ;
+    bdqffdq:hasArgumentValue "CatalogOfLife:Latest" ;
+    bdqffdq:hasParameter bdqval:sourceAuthority .
+
+<https://rs.tdwg.org/bdqtest/informationelement/version/3d82cf1d-7f1e-4844-aa69-013009b7e514-2024-08-18> a bdqffdq:Consulted ;
+    rdfs:label "Information Element Consulted dwc:scientificNameID" ;
+    dcterms:isVersionOf <https://rs.tdwg.org/bdqtest/informationelement/3d82cf1d-7f1e-4844-aa69-013009b7e514> ;
+    skos:prefLabel "Information Element Consulted dwc:scientificNameID" ;
+    bdqffdq:composedOf dwc:scientificNameID .
+
+<https://rs.tdwg.org/bdqtest/informationelement/version/627a0c7f-9c5d-49ba-a3d1-1c8250cf1d0a-2023-09-17> a bdqffdq:ActedUpon ;
+    rdfs:label "Information Element ActedUpon dwc:scientificName" ;
+    dcterms:isVersionOf <https://rs.tdwg.org/bdqtest/informationelement/627a0c7f-9c5d-49ba-a3d1-1c8250cf1d0a> ;
+    skos:prefLabel "Information Element ActedUpon dwc:scientificName" ;
+    bdqffdq:composedOf dwc:scientificName .
+
+<https://rs.tdwg.org/bdqtest/specification/version/8e8355a6-e5d0-4ad7-9f2c-8a4148bfda57-2026-12-13> a bdqffdq:Specification ;
+    rdfs:label "Specification for: AMENDMENT_SCIENTIFICNAME_FROM_SCIENTIFICNAMEID" ;
+    dcterms:description "EXTERNAL_PREREQUISITES_NOT_MET if the bdqval:sourceAuthority is not available; INTERNAL_PREREQUISITES_NOT_MET if dwc:scientificNameID is bdqval:Empty, or dwc:scientificName is bdqval:NotEmpty; FILLED_IN the value of dwc:scientificName if the value of dwc:scientificNameID could be unambiguously interpreted as a value in the bdqval:sourceAuthority; otherwise NOT_AMENDED bdqval:sourceAuthority default = \"CatalogOfLife:Latest\" {[https://www.catalogueoflife.org/]} {API endpoint [https://api.checklistbank.org/dataset/3LR/nameusage/search?type=EXACT&content=SCIENTIFIC_NAME&q=]}" ;
+    dcterms:isVersionOf <https://rs.tdwg.org/bdqtest/specification/8e8355a6-e5d0-4ad7-9f2c-8a4148bfda57> ;
+    skos:example "dwc:scientificNameID=\"col:6LFPW\", dwc:scientificName=\"\": Response.status=FILLED_IN, Response.result=dwc:scientificName=\"Harpullia pendula Planch. ex F.Muell.\", Response.comment=\"dwc:scientificNameID contains an interpretable value\"",
+        "dwc:scientificNameID=\"col:8a\", dwc:scientificName=\"\": Response.status=NOT_AMENDED, Response.result=\"\", Response.comment=\"dwc:scientificNameID does not contain an interpretable value\"" ;
+    bdqffdq:hasArgument <https://rs.tdwg.org/bdqtest/argument/version/0127389b-a68d-4393-a84c-aa9c690bd0e7-2026-12-13> ;
+    bdqffdq:hasAuthoritiesDefaults "bdqval:sourceAuthority default = \"CatalogOfLife:Latest\" {[https://www.catalogueoflife.org/]} {API endpoint [https://api.checklistbank.org/dataset/3LR/nameusage/search?type=EXACT&content=SCIENTIFIC_NAME&q=]}" ;
+    bdqffdq:hasExpectedResponse "EXTERNAL_PREREQUISITES_NOT_MET if the bdqval:sourceAuthority is not available; INTERNAL_PREREQUISITES_NOT_MET if dwc:scientificNameID is bdqval:Empty, or dwc:scientificName is bdqval:NotEmpty; FILLED_IN the value of dwc:scientificName if the value of dwc:scientificNameID could be unambiguously interpreted as a value in the bdqval:sourceAuthority; otherwise NOT_AMENDED" .
+
+bdquc:Alien-Species a bdqffdq:UseCase ;
+    rdfs:label "bdquc:Alien-Species" .
+
+bdquc:Spatial-Temporal_Patterns a bdqffdq:UseCase ;
+    rdfs:label "bdquc:Spatial-Temporal_Patterns" .
+
+bdquc:Species-Distribution-Modeling-Trees a bdqffdq:UseCase ;
+    rdfs:label "bdquc:Species-Distribution-Modeling-Trees" .
+
+bdquc:Taxon-Management a bdqffdq:UseCase ;
+    rdfs:label "bdquc:Taxon-Management" .
+
+bdqval:sourceAuthority a bdqffdq:Parameter .
+
+<https://rs.tdwg.org/bdqtest/terms/version/f01fb3f9-2f7e-418b-9f51-adf50f202aea-2026-12-16> a bdqffdq:Amendment ;
+    rdfs:label "AMENDMENT_SCIENTIFICNAME_FROM_SCIENTIFICNAMEID" ;
+    dcterms:description "Proposes an amendment to the value of dwc:scientificName using the dwc:scientificNameID value from the bdqval:sourceAuthority." ;
+    dcterms:isVersionOf bdqtest:f01fb3f9-2f7e-418b-9f51-adf50f202aea ;
+    dcterms:issued "2026-12-16"^^xsd:date ;
+    dcterms:references <https://doi.org/10.48580/dgzzv> ;
+    skos:historyNote "https://github.com/tdwg/bdq/issues/71" ;
+    skos:note "The value of dwc:scientificNameID is unambiguous if dwc:scientificNameID references a single taxon record in the bdqval:sourceAuthority. When referencing a Catalogue of Life taxon by its COL identifier, use the prefix \"col:\" and the form \"col:{id}\" as the value for dwc:scientificNameID. The prefix col is registered at identifiers.org and Bioregistry: https://identifiers.org/col:6LFPW resolves to the taxon in the latest release, and implementers can look up the identifier in the latest release through the ChecklistBank API, e.g. `s/col:/https:\\/\\/api.checklistbank.org\\/dataset\\/3LR\\/taxon\\//` will transform the value col:6LFPW to https://api.checklistbank.org/dataset/3LR/taxon/6LFPW. When the GBIF Backbone Taxonomy is the bdqval:sourceAuthority, use the pseudo-namespace \"gbif:\" and the form \"gbif:{integer}\" (e.g. gbif:8102122, https://api.gbif.org/v1/species/8102122). Where resolvable persistent identifiers exist for dwc:scientificNameID values, they should be used in full, but implementers will need to support at least the \"col:\" prefix. The default, CatalogOfLife:Latest, is the latest monthly release of the Catalogue of Life, so results can change from one release to the next. A specific release can be given as the bdqval:sourceAuthority in the form CatalogOfLife:{release}, by its ChecklistBank dataset key or alias (e.g. CatalogOfLife:COL25)." ;
+    skos:prefLabel "Amendment dwc:scientificName from dwc:scientificNameID for SingleRecord" ;
+    bdqffdq:hasActedUponInformationElement <https://rs.tdwg.org/bdqtest/informationelement/version/627a0c7f-9c5d-49ba-a3d1-1c8250cf1d0a-2023-09-17> ;
+    bdqffdq:hasConsultedInformationElement <https://rs.tdwg.org/bdqtest/informationelement/version/3d82cf1d-7f1e-4844-aa69-013009b7e514-2024-08-18> ;
+    bdqffdq:hasDataQualityDimension bdqdim:Completeness ;
+    bdqffdq:hasDateLastUpdated "2026-12-13"^^xsd:date ;
+    bdqffdq:hasEnhancement bdqenh:FilledInFrom ;
+    bdqffdq:hasResourceType bdqffdq:SingleRecord .
+

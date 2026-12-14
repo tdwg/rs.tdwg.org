@@ -1,0 +1,84 @@
+@prefix bdqcrit: <https://rs.tdwg.org/bdqcrit/terms/> .
+@prefix bdqdim: <https://rs.tdwg.org/bdqdim/terms/> .
+@prefix bdqffdq: <https://rs.tdwg.org/bdqffdq/terms/> .
+@prefix bdqtest: <https://rs.tdwg.org/bdqtest/terms/> .
+@prefix bdquc: <https://rs.tdwg.org/bdquc/terms/> .
+@prefix bdqval: <https://rs.tdwg.org/bdqval/terms/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dwc: <http://rs.tdwg.org/dwc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://rs.tdwg.org/bdqtest/method/version/0997d841-9db9-40a8-b6ec-5867e9091532-2026-12-16> a bdqffdq:ValidationMethod ;
+    rdfs:label "ValidationMethod: VALIDATION_FAMILY_FOUND with Specification: Specification for: VALIDATION_FAMILY_FOUND" ;
+    dcterms:isVersionOf <https://rs.tdwg.org/bdqtest/method/0997d841-9db9-40a8-b6ec-5867e9091532> ;
+    skos:historyNote "Source: iDigBio" ;
+    skos:note "Example Implementations Source Code: https://github.com/FilteredPush/sci_name_qc/blob/v1.3.1/src/main/java/org/filteredpush/qc/sciname/DwCSciNameDQ.java#L183",
+        "Example Implementations: Kurator/FilteredPush sci_name_qc Library (Morris & Dou 2026)",
+        "TG2 Validation NAME CODED Test VOCABULARY Conformance Parameterized CORE" ;
+    skos:prefLabel "ValidationMethod: VALIDATION_FAMILY_FOUND with Specification: Specification for: VALIDATION_FAMILY_FOUND" ;
+    bdqffdq:forValidation <https://rs.tdwg.org/bdqtest/terms/version/3667556d-d8f5-454c-922b-af8af38f613c-2026-12-16> ;
+    bdqffdq:hasSpecification <https://rs.tdwg.org/bdqtest/specification/version/16f999d9-1cf5-4208-b2ca-1a93d6700085-2026-12-13> .
+
+<https://rs.tdwg.org/bdqtest/policy/version/9c87ce41-04a3-45e6-83d3-95ec70ae553f-2026-12-16> a bdqffdq:ValidationPolicy ;
+    rdfs:label "ValidationPolicy: (19) validations  in UseCase bdquc:Taxon-Management" ;
+    dcterms:isVersionOf <https://rs.tdwg.org/bdqtest/policy/9c87ce41-04a3-45e6-83d3-95ec70ae553f> ;
+    skos:prefLabel "ValidationPolicy: (19) validations  in UseCase bdquc:Taxon-Management" ;
+    bdqffdq:hasUseCase bdquc:Taxon-Management ;
+    bdqffdq:includedInPolicy <https://rs.tdwg.org/bdqtest/terms/version/3667556d-d8f5-454c-922b-af8af38f613c-2026-12-16> .
+
+<https://doi.org/10.48580/dgzzv> a dcterms:BibliographicResource ;
+    dcterms:bibliographicCitation "Bánki O, Roskov Y, Hernández Robles DR, et al. (2026) Catalogue of Life (2026 Base). Catalogue of Life Foundation, Amsterdam, Netherlands. https://doi.org/10.48580/dgzzv" .
+
+bdqcrit:Found a bdqffdq:Criterion ;
+    rdfs:label "Found" .
+
+bdqdim:Conformance a bdqffdq:DataQualityDimension ;
+    rdfs:label "Conformance" .
+
+bdqffdq:SingleRecord a bdqffdq:ResourceType ;
+    rdfs:label "SingleRecord" .
+
+<https://rs.tdwg.org/bdqtest/argument/version/146784a4-b53c-4245-a813-c41896761279-2026-12-13> a bdqffdq:Argument ;
+    rdfs:label "Default value for bdqval:sourceAuthority:\"CatalogOfLife:Latest\"" ;
+    dcterms:isVersionOf <https://rs.tdwg.org/bdqtest/argument/146784a4-b53c-4245-a813-c41896761279> ;
+    bdqffdq:hasArgumentValue "CatalogOfLife:Latest" ;
+    bdqffdq:hasParameter bdqval:sourceAuthority .
+
+<https://rs.tdwg.org/bdqtest/informationelement/version/c3987992-230d-4c2e-816c-5b72d98218eb-2023-09-17> a bdqffdq:ActedUpon ;
+    rdfs:label "Information Element ActedUpon dwc:family" ;
+    dcterms:isVersionOf <https://rs.tdwg.org/bdqtest/informationelement/c3987992-230d-4c2e-816c-5b72d98218eb> ;
+    skos:prefLabel "Information Element ActedUpon dwc:family" ;
+    bdqffdq:composedOf dwc:family .
+
+<https://rs.tdwg.org/bdqtest/specification/version/16f999d9-1cf5-4208-b2ca-1a93d6700085-2026-12-13> a bdqffdq:Specification ;
+    rdfs:label "Specification for: VALIDATION_FAMILY_FOUND" ;
+    dcterms:description "EXTERNAL_PREREQUISITES_NOT_MET if the bdqval:sourceAuthority is not available; INTERNAL_PREREQUISITES_NOT_MET if dwc:family is bdqval:Empty; COMPLIANT if the value of dwc:family is found as a value at the rank of Family in the bdqval:sourceAuthority; otherwise NOT_COMPLIANT bdqval:sourceAuthority default = \"CatalogOfLife:Latest\" {[https://www.catalogueoflife.org/]} {API endpoint [https://api.checklistbank.org/dataset/3LR/nameusage/search?type=EXACT&content=SCIENTIFIC_NAME&q=]}" ;
+    dcterms:isVersionOf <https://rs.tdwg.org/bdqtest/specification/16f999d9-1cf5-4208-b2ca-1a93d6700085> ;
+    skos:example "dwc:family=\"Agaricacae\": Response.status=RUN_HAS_RESULT, Response.result=NOT_COMPLIANT, Response.comment=\"dwc:family does not have an equivalent at the rank of Family in the Parameterized Source Authority\"",
+        "dwc:family=\"Agaricaceae\": Response.status=RUN_HAS_RESULT, Response.result=COMPLIANT, Response.comment=\"dwc:family has an equivalent at the rank of Family in the bdqval:sourceAuthority\"" ;
+    bdqffdq:hasArgument <https://rs.tdwg.org/bdqtest/argument/version/146784a4-b53c-4245-a813-c41896761279-2026-12-13> ;
+    bdqffdq:hasAuthoritiesDefaults "bdqval:sourceAuthority default = \"CatalogOfLife:Latest\" {[https://www.catalogueoflife.org/]} {API endpoint [https://api.checklistbank.org/dataset/3LR/nameusage/search?type=EXACT&content=SCIENTIFIC_NAME&q=]}" ;
+    bdqffdq:hasExpectedResponse "EXTERNAL_PREREQUISITES_NOT_MET if the bdqval:sourceAuthority is not available; INTERNAL_PREREQUISITES_NOT_MET if dwc:family is bdqval:Empty; COMPLIANT if the value of dwc:family is found as a value at the rank of Family in the bdqval:sourceAuthority; otherwise NOT_COMPLIANT" .
+
+bdquc:Taxon-Management a bdqffdq:UseCase ;
+    rdfs:label "bdquc:Taxon-Management" .
+
+bdqval:sourceAuthority a bdqffdq:Parameter .
+
+<https://rs.tdwg.org/bdqtest/terms/version/3667556d-d8f5-454c-922b-af8af38f613c-2026-12-16> a bdqffdq:Validation ;
+    rdfs:label "VALIDATION_FAMILY_FOUND" ;
+    dcterms:description "Does the value of dwc:family occur at the rank of Family in the bdqval:sourceAuthority?" ;
+    dcterms:isVersionOf bdqtest:3667556d-d8f5-454c-922b-af8af38f613c ;
+    dcterms:issued "2026-12-16"^^xsd:date ;
+    dcterms:references <https://doi.org/10.48580/dgzzv> ;
+    skos:historyNote "https://github.com/tdwg/bdq/issues/28" ;
+    skos:note "The purpose of this Test is to check whether the value is a name that is a result of a nomenclatural act at this rank. This excludes unpublished names, misspellings and vernacular names. It is expected that the Test will designate the source authority against which to check. The same Test might return distinct results when using distinct source authorities. The default, CatalogOfLife:Latest, is the latest monthly release of the Catalogue of Life, so results can change from one release to the next. A specific release can be given as the bdqval:sourceAuthority in the form CatalogOfLife:{release}, by its ChecklistBank dataset key or alias (e.g. CatalogOfLife:COL25)." ;
+    skos:prefLabel "Validation dwc:family Found for SingleRecord" ;
+    bdqffdq:hasActedUponInformationElement <https://rs.tdwg.org/bdqtest/informationelement/version/c3987992-230d-4c2e-816c-5b72d98218eb-2023-09-17> ;
+    bdqffdq:hasCriterion bdqcrit:Found ;
+    bdqffdq:hasDataQualityDimension bdqdim:Conformance ;
+    bdqffdq:hasDateLastUpdated "2026-12-13"^^xsd:date ;
+    bdqffdq:hasResourceType bdqffdq:SingleRecord .
+
