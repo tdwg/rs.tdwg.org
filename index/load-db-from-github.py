@@ -116,8 +116,10 @@ def getCsvObject(httpPath, fileName, fieldDelimiter):
 
 # XML creation functions hacked from http://code.activestate.com/recipes/577423-convert-csv-to-xml/
 def buildGenericXml(rootElementName, csvData):
-	xmlData = ''
-	xmlData = xmlData + '<' + rootElementName + '>' + "\n"
+	# The pieces are collected in a list and joined once: concatenating them onto one
+	# growing string copied it for every row, so the time grew with the square of the
+	# table's size (minutes for a table of tens of thousands of rows).
+	xmlParts = ['<' + rootElementName + '>' + "\n"]
 	
 	rowNum = 0
 	for row in csvData:
@@ -127,14 +129,14 @@ def buildGenericXml(rootElementName, csvData):
 			for i in range(len(tags)):
 				tags[i] = tags[i].replace(' ', '_')
 		else: 
-			xmlData = xmlData + '<record>' + "\n"
+			xmlParts.append('<record>' + "\n")
 			for i in range(len(tags)):
-				xmlData = xmlData + '    ' + '<' + tags[i] + '>' + escapeBadXmlCharacters(row[i]) + '</' + tags[i] + '>' + "\n"
-			xmlData = xmlData + '</record>' + "\n"
+				xmlParts.append('    ' + '<' + tags[i] + '>' + escapeBadXmlCharacters(row[i]) + '</' + tags[i] + '>' + "\n")
+			xmlParts.append('</record>' + "\n")
 		rowNum +=1
 	
-	xmlData = xmlData + '</' + rootElementName + '>' + "\n"
-	return xmlData
+	xmlParts.append('</' + rootElementName + '>' + "\n")
+	return ''.join(xmlParts)
 	
 def escapeBadXmlCharacters(dirtyString):
 	ampString = dirtyString.replace('&','&amp;')
@@ -143,36 +145,36 @@ def escapeBadXmlCharacters(dirtyString):
 	return cleanString
 	
 def buildLinkedMetadataXml(httpPath, csvData, fieldDelimiter):
-	xmlData = '<?xml version="1.0" encoding="UTF-8" ?>' + '\n'
-	xmlData = xmlData + '<linked-metadata>' + "\n"
+	xmlParts = ['<?xml version="1.0" encoding="UTF-8" ?>' + '\n']
+	xmlParts.append('<linked-metadata>' + "\n")
 	
 	rowNum = 0
 	for row in csvData:
 		if rowNum == 0:
 			tags = row
 		else:
-			xmlData = xmlData + '<file>' + "\n"
+			xmlParts.append('<file>' + "\n")
 			
-			xmlData = xmlData + '    ' + '<link_column>' + row[tags.index('link_column')] + '</link_column>' + "\n"
-			xmlData = xmlData + '    ' + '<link_property>' + row[tags.index('link_property')] + '</link_property>' + "\n"
-			xmlData = xmlData + '    ' + '<suffix1>' + row[tags.index('suffix1')] + '</suffix1>' + "\n"
-			xmlData = xmlData + '    ' + '<link_characters>' + row[tags.index('link_characters')] + '</link_characters>' + "\n"
-			xmlData = xmlData + '    ' + '<suffix2>' + row[tags.index('suffix2')] + '</suffix2>' + "\n"
-			xmlData = xmlData + '    ' + '<forward_link>' + row[tags.index('forward_link')] + '</forward_link>' + "\n"
+			xmlParts.append('    ' + '<link_column>' + row[tags.index('link_column')] + '</link_column>' + "\n")
+			xmlParts.append('    ' + '<link_property>' + row[tags.index('link_property')] + '</link_property>' + "\n")
+			xmlParts.append('    ' + '<suffix1>' + row[tags.index('suffix1')] + '</suffix1>' + "\n")
+			xmlParts.append('    ' + '<link_characters>' + row[tags.index('link_characters')] + '</link_characters>' + "\n")
+			xmlParts.append('    ' + '<suffix2>' + row[tags.index('suffix2')] + '</suffix2>' + "\n")
+			xmlParts.append('    ' + '<forward_link>' + row[tags.index('forward_link')] + '</forward_link>' + "\n")
 			fileName = row[tags.index('filename')]
 			fileNameRoot = fileName[0:fileName.find('.')]
 			csvSubData = getCsvObject(httpPath, fileNameRoot + '-classes.csv', ',')
-			xmlData = xmlData + buildGenericXml('classes', csvSubData)
+			xmlParts.append(buildGenericXml('classes', csvSubData))
 			csvSubData = getCsvObject(httpPath, fileNameRoot + '-column-mappings.csv', ',')
-			xmlData = xmlData + buildGenericXml('mapping', csvSubData)
+			xmlParts.append(buildGenericXml('mapping', csvSubData))
 			csvSubData = getCsvObject(httpPath, fileName, fieldDelimiter) # metadata file may have a different delimiter than comma
-			xmlData = xmlData + buildGenericXml('metadata', csvSubData)
+			xmlParts.append(buildGenericXml('metadata', csvSubData))
 			
-			xmlData = xmlData + '</file>' + "\n"
+			xmlParts.append('</file>' + "\n")
 		rowNum +=1
 	
-	xmlData = xmlData + '</linked-metadata>' + "\n"
-	return xmlData
+	xmlParts.append('</linked-metadata>' + "\n")
+	return ''.join(xmlParts)
 
 def writeDatabaseFile(databaseWritePath, filename, body, pwd):
 	uri = databaseWritePath + '/' + filename
